@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cfcujs25jqytd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o8lch"]
+
+[sub_resource type="Gradient" id="Gradient_agao5"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.04347826, 0.3, 0.5, 0.7, 0.9434783)
+colors = PackedColorArray(0.7107554, 0, 0.31970894, 1, 0.9297146, 0.9297147, 0.9297146, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.70980394, 0, 0.32156864, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4st66"]
+gradient = SubResource("Gradient_agao5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_la64w"]
+albedo_color = Color(1.0742788, 0.69472194, 0.18885365, 1)
+albedo_texture = SubResource("GradientTexture1D_4st66")
+metallic = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ecawx"]
+material = SubResource("StandardMaterial3D_la64w")
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1687863160]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1032423041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1719747014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_o8lch")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1973389966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_ecawx")
